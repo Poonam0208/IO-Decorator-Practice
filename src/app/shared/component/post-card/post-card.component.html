@@ -1,0 +1,30 @@
+<div class="row" *ngIf="getPost.length > 0; else noPost">
+    <div class="col-md-4 mb-4" *ngFor="let post of getPost">
+
+        <mat-card class="w-100">
+            <mat-card-header>
+                 <mat-card-title class="Post-title">{{post.title}}</mat-card-title>
+            </mat-card-header>
+
+            <mat-card-content>
+                <p>
+                    {{post.body}}
+                </p>
+            </mat-card-content>
+
+            <mat-card-actions class="d-flex justify-content-between">
+                 <button (click)="onPostEdit(post)"
+                 mat-raised-button color="primary">Edit</button>
+                 <button (click)="onPostRemove(post.id)"
+                 mat-raised-button color="warn">Delete</button>
+            </mat-card-actions>
+        </mat-card>
+
+    </div>
+</div>
+
+<ng-template #noPost>
+    <p class="alert alert-info">
+        No Post !!!
+    </p>
+</ng-template>

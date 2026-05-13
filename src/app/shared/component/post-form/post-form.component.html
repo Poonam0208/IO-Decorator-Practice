@@ -1,0 +1,35 @@
+
+
+
+<mat-card class="mb-4">
+    <h2>
+        {{isEditMode ? 'Update Post' : 'Add Post' }}
+    </h2>
+    <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" #title class="form-control">
+    </div>
+    <div class="form-group">
+        <label for="body">Content</label>
+        <input type="text" #body class="form-control">
+    </div>
+     <div class="form-group">
+        <label for="userId">User Id</label>
+        <select #userId class="form-control">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+    </div>
+    <button 
+    (click)="onPostAdd()"
+    *ngIf="!isEditMode"
+    mat-raised-button color="primary" class="btn-block">Add Post</button>
+
+    <button
+    (click)="onPostUpdate()"
+    *ngIf="isEditMode"
+    mat-raised-button color="primary" class="btn-block">Update Post</button>
+</mat-card>
